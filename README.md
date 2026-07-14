@@ -1,59 +1,153 @@
-# AI-First CRM — HCP Module: Log Interaction Screen
+# AI-First HCP CRM
 
-A working replica of the provided mock: a split-screen "Log HCP Interaction" screen where the
-**left form is driven entirely by an AI Assistant chat panel on the right**, backed by a
-LangGraph agent calling Groq-hosted LLMs.
+An AI-powered Healthcare Professional (HCP) Customer Relationship Management (CRM) application that automatically extracts structured interaction details from natural language conversations using Large Language Models (Groq + LangGraph).
+
+## 🚀 Features
+
+- AI-powered interaction logging
+- Automatic extraction of HCP details
+- Sentiment analysis
+- Material tracking
+- Follow-up management
+- SQLite database support
+- FastAPI backend
+- React + Vite frontend
+- LangGraph workflow integration
+- Groq LLM integration
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React
+- Vite
+- Redux Toolkit
+- Axios
+
+### Backend
+- FastAPI
+- SQLAlchemy
+- LangGraph
+- LangChain
+- Groq API
+- SQLite
+
+## 📂 Project Structure
 
 ```
 hcp-crm-ai/
-├── backend/            FastAPI + LangGraph + Groq + SQLAlchemy (Postgres/MySQL/SQLite)
-│   └── app/
-│       ├── agent/      LangGraph state graph, tools, Groq LLM wrapper
-│       ├── routers/    /api/chat, /api/interactions, /api/hcps, /api/followups
-│       ├── models.py   SQLAlchemy models (HCP, Interaction, FollowUpTask, ChatSession)
-│       └── main.py     FastAPI app entrypoint
-├── frontend/           React 18 + Redux Toolkit, Google Inter font
-│   └── src/
-│       ├── components/ InteractionForm.jsx (left), ChatPanel.jsx (right)
-│       ├── store/      interactionSlice.js, chatSlice.js
-│       └── api/        axios client
-└── docs/
-    └── SRS.md          Full design doc: agent role + the 5 LangGraph tools
+│
+├── backend/
+│   ├── app/
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── docs/
+└── README.md
 ```
 
-## Quick start
+## ⚙️ Prerequisites
 
-**1. Backend**
+- Python 3.12
+- Node.js 18+
+- Git
+- Groq API Key
+
+## 🔧 Backend Setup
+
 ```bash
 cd backend
-python -m venv venv && source venv/bin/activate
+
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
 pip install -r requirements.txt
-cp .env.example .env      # add your GROQ_API_KEY from https://console.groq.com/keys
-uvicorn app.main:app --reload --port 8000
 ```
 
-**2. Frontend**
+Create a `.env` file using `.env.example`.
+
+Example:
+
+```env
+GROQ_API_KEY=YOUR_GROQ_API_KEY
+
+GROQ_PRIMARY_MODEL=llama-3.3-70b-versatile
+GROQ_FALLBACK_MODEL=llama-3.1-8b-instant
+
+DATABASE_URL=sqlite:///./hcp_crm.db
+```
+
+Run the backend:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend URL:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+## 💻 Frontend Setup
+
 ```bash
 cd frontend
+
 npm install
+
 npm run dev
 ```
-Open http://localhost:5173
 
-## How it satisfies the brief
-- **Split-screen replica** of the mock: left = Interaction Details form, right = AI Assistant.
-- **Form is never filled manually** — inputs are read-only; all values come from Redux state
-  updated by `applyFormUpdate`, dispatched only after the LangGraph agent's tool calls run.
-- **5 LangGraph tools**, all LLM-driven (see `backend/app/agent/tools.py` and `docs/SRS.md`):
-  1. `log_interaction` (mandatory) — NL → structured record, via LLM entity extraction.
-  2. `edit_interaction` (mandatory) — targeted field corrections only.
-  3. `search_hcp` — resolves/validates HCP identity against the DB.
-  4. `schedule_followup` — creates next-step tasks.
-  5. `suggest_next_best_action` — reasoning-model recommendation using interaction history.
-- **LangGraph** `StateGraph` (`backend/app/agent/graph.py`) explicitly implements the
-  agent ⇄ tools loop — not hardcoded if/else logic.
-- **Groq LLMs**: `gemma2-9b-it` drives the main tool-calling loop; `llama-3.3-70b-versatile`
-  powers the deeper `suggest_next_best_action` reasoning call.
-- **Stack**: React+Redux, FastAPI, LangGraph, Groq, SQLAlchemy (Postgres/MySQL/SQLite), Inter.
+Frontend URL:
 
-See `docs/SRS.md` for the full design rationale and data model.
+```
+http://localhost:5173
+```
+
+---
+
+## 📌 Usage
+
+1. Start the backend server.
+2. Start the frontend server.
+3. Open the application in your browser.
+4. Enter a natural language interaction.
+5. Click **Log**.
+6. The AI extracts:
+   - HCP Name
+   - Interaction Type
+   - Date
+   - Topics
+   - Materials Shared
+   - Sentiment
+
+---
+
+## 📷 Demo
+
+Example input:
+
+```
+Met Dr. John Smith today. We discussed Prodo-X for diabetes treatment. The doctor showed positive interest and requested clinical trial results. I shared the product brochure and scheduled a follow-up meeting next week.
+```
+
+The AI automatically extracts and fills the interaction form.
+
+---
+
+## 👨‍💻 Author
+
+**Yashraj Bisoyi**
+
+KIIT University
+
+B.Tech Computer Science & Engineering
